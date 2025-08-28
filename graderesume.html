@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeAI - Random Grading</title>
+     <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">ResumeAI</a>
+            <ul class="nav-links">
+                <li><a href="index2.html">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="resumebuilder.html" class="nav-cta">Resume Builder</a></li>
+                 <li><a href="graderesume.html" class="nav-cta">Grade My Resume</a></li>
+            </ul>
+        </div>
+    </nav>
+<header>
+    <h1>Upload Your Resume </h1>
+    <h2>Your Resume Grading Assistant</h2>
+</header>
+
+<div class="upload-area" id="uploadArea">
+    📄 Click or drop your resume here
+    <input type="file" id="fileInput" accept=".pdf,.doc,.docx" style="position:absolute; top:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer;">
+</div>
+<div id="fileInfo" style="display:none;">
+    <p>File: <span id="fileName"></span></p>
+    <p>Size: <span id="fileSize"></span> KB</p>
+</div>
+<button id="analyzeBtn">Analyze Resume</button>
+
+<div id="resultsSection" style="display:none; margin-top:20px;">
+    <div class="score-circle" id="scoreText">--</div>
+    <div id="feedbackGrid"></div>
+</div>
+
+ <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#support">Support</a>
+                <a href="#about">About Us</a>
+            </div>
+            <p>&copy; 2025 ResumeAI. All rights reserved. | Empowering careers with AI technology</p>
+        </div>
+    </footer>
+
+<script>
+const fileInput = document.getElementById('fileInput');
+const uploadArea = document.getElementById('uploadArea');
+const fileInfo = document.getElementById('fileInfo');
+const fileName = document.getElementById('fileName');
+const fileSize = document.getElementById('fileSize');
+const analyzeBtn = document.getElementById('analyzeBtn');
+const resultsSection = document.getElementById('resultsSection');
+const scoreText = document.getElementById('scoreText');
+const feedbackGrid = document.getElementById('feedbackGrid');
+
+let fileUploaded = false;
+
+fileInput.addEventListener('change', () => {
+    const file = fileInput.files[0];
+    if(file){
+        fileUploaded = true;
+        fileInfo.style.display = 'block';
+        fileName.textContent = file.name;
+        fileSize.textContent = (file.size/1024).toFixed(2);
+    }
+});
+
+uploadArea.addEventListener('click', () => fileInput.click());
+
+uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+uploadArea.addEventListener('dragleave', () => { uploadArea.classList.remove('dragover'); });
+uploadArea.addEventListener('drop', e => {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if(file){
+        fileInput.files = e.dataTransfer.files;
+        fileUploaded = true;
+        fileInfo.style.display = 'block';
+        fileName.textContent = file.name;
+        fileSize.textContent = (file.size/1024).toFixed(2);
+    }
+});
+
+analyzeBtn.addEventListener('click', () => {
+    if(!fileUploaded){ alert("Please upload a resume first!"); return; }
+
+    // random score
+    const score = Math.floor(Math.random() * 41) + 60;
+    scoreText.textContent = score;
+
+    // random feedback
+    const feedbackList = [
+        "Good headings and formatting.",
+        "Add more relevant skills.",
+        "Highlight measurable achievements.",
+        "Use industry keywords.",
+        "Keep it concise and focused.",
+        "Make contact info visible."
+    ];
+    const shuffled = feedbackList.sort(() => 0.5 - Math.random()).slice(0,3);
+
+    feedbackGrid.innerHTML = '';
+    shuffled.forEach(text => {
+        const card = document.createElement('div');
+        card.className = 'feedback-card';
+        card.textContent = text;
+        feedbackGrid.appendChild(card);
+    });
+
+    resultsSection.style.display = 'block';
+    resultsSection.scrollIntoView({behavior:'smooth'});
+});
+</script>
+
+</body>
+</html>
