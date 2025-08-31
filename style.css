@@ -22,6 +22,7 @@
             top: 0;
             z-index: 1000;
             box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            
         }
 
         .nav-container {
@@ -335,6 +336,7 @@
         h1 {
             margin: 0;
             font-size: 2.5em;
+            margin-top: 100px;
         }
         h2 {
             margin: 10px 0;
